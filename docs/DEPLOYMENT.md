@@ -4,8 +4,8 @@ The repo includes a Render Blueprint (`render.yaml`) that creates two services:
 
 | Service | Type | What it runs |
 |---|---|---|
-| `gearloop-api` | Node web service (`server/`) | Express API, `npm start`, health check `/api/health` |
-| `gearloop-web` | Static site (`client/`) | `npm run build` → `dist/client/browser`, with a rewrite so Angular deep links work |
+| `gear-loop-api` | Node web service (`server/`) | Express API, `npm start`, health check `/api/health` |
+| `gear-loop` | Static site (`client/`) | `npm run build` → `dist/client/browser`, with a rewrite so Angular deep links work |
 
 ## 1. MongoDB Atlas
 1. In Atlas, use your existing free cluster or create one (M0).
@@ -23,8 +23,8 @@ that no `.env` file is staged.
 ## 3. Render
 1. **New → Blueprint**, then pick the repository. Render reads `render.yaml`.
 2. When asked, paste the Atlas string as **`MONGODB_URI`**. `JWT_SECRET` is generated for you.
-3. Deploy. Then check that the service URLs are `https://gearloop-api.onrender.com` and
-   `https://gearloop-web.onrender.com`.
+3. Deploy. Then check that the service URLs are `https://gear-loop-api.onrender.com` and
+   `https://gear-loop.onrender.com`.
    **If Render gave different names**, update:
    - `client/src/environments/environment.prod.ts` → `apiUrl: 'https://<your-api>.onrender.com/api'`
      (commit and push; the static site rebuilds), and

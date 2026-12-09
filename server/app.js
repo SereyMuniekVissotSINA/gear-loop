@@ -6,7 +6,7 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
 
-// Comma-separated list, e.g. "http://localhost:4200,https://gearloop-web.onrender.com".
+// Comma-separated list, e.g. "http://localhost:4200,https://gear-loop.onrender.com".
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:4200')
   .split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
 

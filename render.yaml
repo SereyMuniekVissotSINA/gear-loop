@@ -3,7 +3,7 @@
 services:
   # Express API (Node web service)
   - type: web
-    name: gearloop-api
+    name: gear-loop-api
     runtime: node
     plan: free
     rootDir: server
@@ -20,12 +20,12 @@ services:
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: CLIENT_ORIGIN        # The deployed Angular site, allowed by CORS
-        value: https://gearloop-web.onrender.com
+        value: https://gear-loop.onrender.com
       # PORT is assigned by Render automatically; server.js reads process.env.PORT.
 
   # Angular frontend (static site)
   - type: web
-    name: gearloop-web
+    name: gear-loop
     runtime: static
     rootDir: client
     buildCommand: npm ci && npm run build

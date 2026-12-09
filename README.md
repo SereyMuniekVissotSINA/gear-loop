@@ -177,7 +177,7 @@ The Angular app has no `.env`; the API address is set at build time:
 | File | Used by | `apiUrl` |
 |---|---|---|
 | `client/src/environments/environment.ts` | `npm start` (development) | `http://localhost:3000/api` |
-| `client/src/environments/environment.prod.ts` | `npm run build` (production) | The deployed API, e.g. `https://gearloop-api.onrender.com/api` |
+| `client/src/environments/environment.prod.ts` | `npm run build` (production) | The deployed API, e.g. `https://gear-loop-api.onrender.com/api` |
 
 ## Tests
 
