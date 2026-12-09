@@ -1,0 +1,552 @@
+[
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "name": "Camping tent (4-person)",
+    "category": "outdoors",
+    "condition": "good",
+    "description": "Includes poles, stakes and rain fly. Please dry it before returning.",
+    "hasPhoto": false,
+    "maxLoanDays": 7,
+    "pickupSpot": "Wiest Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-09T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-09T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e2"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "name": "Cordless drill set",
+    "category": "tools",
+    "condition": "fair",
+    "description": "Drill, charger and a basic bit set. Battery lasts about an hour.",
+    "hasPhoto": false,
+    "maxLoanDays": 2,
+    "pickupSpot": "Wiest Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-11T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-11T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e3"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "name": "Sleeping bag (0°C rated)",
+    "category": "outdoors",
+    "condition": "good",
+    "description": "Mummy style, comes with a compression sack.",
+    "hasPhoto": false,
+    "maxLoanDays": 7,
+    "pickupSpot": "Wiest Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-13T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-13T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e4"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "name": "TI-84 Plus calculator",
+    "category": "electronics",
+    "condition": "like_new",
+    "description": "Fresh batteries. Exam-mode friendly.",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "Agnew Hall front desk",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-15T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-15T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e5"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "name": "Rice cooker (6 cup)",
+    "category": "kitchen",
+    "condition": "good",
+    "description": "Measuring cup and paddle included.",
+    "hasPhoto": false,
+    "maxLoanDays": 5,
+    "pickupSpot": "Agnew Hall kitchen",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-17T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-17T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e6"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "name": "Organic Chemistry textbook (9th ed.)",
+    "category": "books",
+    "condition": "fair",
+    "description": "Some highlighting in chapters 1-6.",
+    "hasPhoto": false,
+    "maxLoanDays": 14,
+    "pickupSpot": "Agnew Hall front desk",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-19T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-19T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e7"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "name": "Portable projector",
+    "category": "electronics",
+    "condition": "good",
+    "description": "HDMI cable and remote included. Great for club movie nights.",
+    "hasPhoto": false,
+    "maxLoanDays": 4,
+    "pickupSpot": "McMindes Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-21T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-21T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e8"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "name": "Board game: Catan",
+    "category": "games",
+    "condition": "good",
+    "description": "All pieces counted and bagged.",
+    "hasPhoto": false,
+    "maxLoanDays": 7,
+    "pickupSpot": "McMindes Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-23T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-23T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444e9"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "name": "Bluetooth party speaker",
+    "category": "electronics",
+    "condition": "like_new",
+    "description": "Loud and waterproof. Charger included.",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "McMindes Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-25T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ea"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "name": "Graduation gown (size M)",
+    "category": "clothing",
+    "condition": "good",
+    "description": "Black gown, size M. Cap not included.",
+    "hasPhoto": false,
+    "maxLoanDays": 5,
+    "pickupSpot": "Victor Hall",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-27T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-27T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444eb"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "name": "Navy blazer (men's 40R)",
+    "category": "clothing",
+    "condition": "like_new",
+    "description": "Good for interviews and presentations.",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "Victor Hall",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-29T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-29T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ec"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "name": "Soccer ball and cones",
+    "category": "sports",
+    "condition": "worn",
+    "description": "Size 5 ball, 8 training cones.",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "Victor Hall",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-10-31T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-31T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ed"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444db"
+    },
+    "name": "Canon DSLR camera",
+    "category": "electronics",
+    "condition": "good",
+    "description": "18-55mm lens, 2 batteries, 64 GB card. Handle with care!",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "Wiest Hall room 214",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-02T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-02T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ee"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444db"
+    },
+    "name": "Camera tripod",
+    "category": "electronics",
+    "condition": "good",
+    "description": "Extends to 160 cm, phone mount included.",
+    "hasPhoto": false,
+    "maxLoanDays": 5,
+    "pickupSpot": "Wiest Hall room 214",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-04T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-04T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ef"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "name": "Step ladder (6 ft)",
+    "category": "tools",
+    "condition": "good",
+    "description": "Aluminum, folds flat.",
+    "hasPhoto": false,
+    "maxLoanDays": 2,
+    "pickupSpot": "Off campus – arrange pickup",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-06T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-06T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f0"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "name": "Basic toolbox",
+    "category": "tools",
+    "condition": "good",
+    "description": "Hammer, screwdrivers, pliers, tape measure, level.",
+    "hasPhoto": false,
+    "maxLoanDays": 4,
+    "pickupSpot": "Off campus – arrange pickup",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-08T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-08T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "name": "Mountain bike + helmet",
+    "category": "sports",
+    "condition": "fair",
+    "description": "Medium frame. Lock included.",
+    "hasPhoto": false,
+    "maxLoanDays": 2,
+    "pickupSpot": "Off campus – arrange pickup",
+    "isAvailable": false,
+    "createdAt": {
+      "$date": "2026-11-10T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-10T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f2"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dd"
+    },
+    "name": "Steam iron and board",
+    "category": "clothing",
+    "condition": "good",
+    "description": "Full-size board.",
+    "hasPhoto": false,
+    "maxLoanDays": 2,
+    "pickupSpot": "Victor Hall laundry room",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-12T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f3"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dd"
+    },
+    "name": "Air fryer",
+    "category": "kitchen",
+    "condition": "like_new",
+    "description": "4-quart basket, easy to clean.",
+    "hasPhoto": false,
+    "maxLoanDays": 4,
+    "pickupSpot": "Victor Hall kitchen",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-14T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f4"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444de"
+    },
+    "name": "Nintendo Switch + 2 controllers",
+    "category": "games",
+    "condition": "good",
+    "description": "Mario Kart and Smash installed.",
+    "hasPhoto": false,
+    "maxLoanDays": 3,
+    "pickupSpot": "Agnew Hall lounge",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-16T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f5"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444de"
+    },
+    "name": "Board game: Monopoly",
+    "category": "games",
+    "condition": "worn",
+    "description": "Box is taped but all pieces are there.",
+    "hasPhoto": false,
+    "maxLoanDays": 7,
+    "pickupSpot": "Agnew Hall lounge",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-18T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-18T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f6"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444df"
+    },
+    "name": "Yoga mat and blocks",
+    "category": "sports",
+    "condition": "good",
+    "description": "Mat cleaned after every loan.",
+    "hasPhoto": false,
+    "maxLoanDays": 7,
+    "pickupSpot": "McMindes Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-20T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f7"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444df"
+    },
+    "name": "Calculus: Early Transcendentals",
+    "category": "books",
+    "condition": "good",
+    "description": "Stewart, 8th edition. Solutions manual included.",
+    "hasPhoto": false,
+    "maxLoanDays": 14,
+    "pickupSpot": "McMindes Hall lobby",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-22T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-22T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f8"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444e0"
+    },
+    "name": "Cooler (48 qt)",
+    "category": "outdoors",
+    "condition": "good",
+    "description": "Keeps ice for 3 days.",
+    "hasPhoto": false,
+    "maxLoanDays": 4,
+    "pickupSpot": "Off campus – arrange pickup",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-24T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-24T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444f9"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444e0"
+    },
+    "name": "Hammock with straps",
+    "category": "outdoors",
+    "condition": "like_new",
+    "description": "Two-person nylon hammock, tree-friendly straps.",
+    "hasPhoto": false,
+    "maxLoanDays": 5,
+    "pickupSpot": "Off campus – arrange pickup",
+    "isAvailable": true,
+    "createdAt": {
+      "$date": "2026-11-26T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T12:00:00Z"
+    }
+  }
+]

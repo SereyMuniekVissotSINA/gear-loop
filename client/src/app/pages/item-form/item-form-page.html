@@ -1,0 +1,107 @@
+<section class="page narrow">
+  <a mat-button [routerLink]="isEdit() ? ['/items', id()] : ['/my-gear']" class="back"><mat-icon>arrow_back</mat-icon>{{ isEdit() ? 'Back to item' : 'Back to My Gear' }}</a>
+  <header class="page-title">
+    <h1>{{ isEdit() ? 'Edit item' : 'List an Item' }}</h1>
+    <p class="subtitle">{{ isEdit() ? 'Update the details and photos borrowers see.' : 'Share something you own with students on campus.' }}</p>
+  </header>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Loading item…" /> }
+    @case ('notfound') {
+      <app-page-state kind="empty" icon="search_off" message="This item doesn't exist or has been removed.">
+        <a mat-flat-button routerLink="/my-gear">Back to My Gear</a>
+      </app-page-state>
+    }
+    @case ('forbidden') {
+      <app-page-state kind="empty" icon="lock" message="You can only edit items you own.">
+        <a mat-flat-button routerLink="/items">Back to Browse</a>
+      </app-page-state>
+    }
+    @case ('error') { <app-page-state kind="error" [message]="loadError()" (retry)="load()" /> }
+    @default {
+      @if (saveError()) { <p class="banner banner-error" role="alert">{{ saveError() }}</p> }
+
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <section class="form-card" aria-labelledby="details-heading">
+          <h2 id="details-heading" class="form-section-title"><mat-icon aria-hidden="true">info</mat-icon>Details</h2>
+          <div class="form-grid">
+            <mat-form-field appearance="outline" class="span-2">
+              <mat-label>Item name</mat-label>
+              <input matInput formControlName="name" placeholder="e.g. Camping tent (4-person)" maxlength="80" required />
+              @let name = form.controls.name;
+              @if (name.hasError('required')) { <mat-error>Item name is required</mat-error> }
+              @else if (name.hasError('minlength')) { <mat-error>Item name must be at least 2 characters</mat-error> }
+              @else if (name.hasError('server')) { <mat-error>{{ name.getError('server') }}</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Category</mat-label>
+              <mat-select formControlName="category" required>
+                @for (c of categories; track c.value) {
+                  <mat-option [value]="c.value"><mat-icon>{{ c.icon }}</mat-icon>{{ c.label }}</mat-option>
+                }
+              </mat-select>
+              @if (form.controls.category.hasError('required')) { <mat-error>Choose a category</mat-error> }
+              @else if (form.controls.category.hasError('server')) { <mat-error>{{ form.controls.category.getError('server') }}</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Condition</mat-label>
+              <mat-select formControlName="condition">
+                @for (c of conditions; track c.value) { <mat-option [value]="c.value">{{ c.label }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="span-2">
+              <mat-label>Description</mat-label>
+              <textarea matInput formControlName="description" rows="4" maxlength="1000" placeholder="What's included, any rules for borrowers…"></textarea>
+              <mat-hint align="end">{{ form.controls.description.value.length }}/1000</mat-hint>
+            </mat-form-field>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="photos-heading">
+          <h2 id="photos-heading" class="form-section-title"><mat-icon aria-hidden="true">photo_camera</mat-icon>Photos</h2>
+          <p class="hint">Show borrowers exactly what they'll get: the item, what's included, and its condition.</p>
+          <app-photo-picker [existing]="existingPhotos()" [serverError]="photoError()" (changed)="onPhotosChanged($event)" />
+        </section>
+
+        <section class="form-card" aria-labelledby="lending-heading">
+          <h2 id="lending-heading" class="form-section-title"><mat-icon aria-hidden="true">handshake</mat-icon>Lending</h2>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Max loan length</mat-label>
+              <input matInput type="number" formControlName="maxLoanDays" min="1" max="30" step="1" required />
+              <span matTextSuffix>days</span>
+              @let days = form.controls.maxLoanDays;
+              @if (days.hasError('required')) { <mat-error>Max loan length is required</mat-error> }
+              @else if (days.hasError('min') || days.hasError('max') || days.hasError('pattern')) { <mat-error>Enter a whole number from 1 to 30</mat-error> }
+              @else if (days.hasError('server')) { <mat-error>{{ days.getError('server') }}</mat-error> }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Pickup spot</mat-label>
+              <input matInput formControlName="pickupSpot" placeholder="Wiest Hall lobby" maxlength="100" />
+              <mat-icon matSuffix aria-hidden="true">place</mat-icon>
+            </mat-form-field>
+
+            <div class="span-2 toggle-row">
+              <mat-slide-toggle formControlName="isAvailable">Available for lending</mat-slide-toggle>
+              <span class="hint">Turn off to hide it from Browse without deleting it.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <p class="hint">Name, category and max loan length are required.</p>
+          <span class="spacer"></span>
+          <a mat-stroked-button [routerLink]="isEdit() ? ['/items', id()] : ['/my-gear']">Cancel</a>
+          <button mat-flat-button type="submit" [disabled]="saving()">
+            @if (saving()) { <mat-spinner diameter="18" aria-hidden="true" class="inline-spinner" /> } @else { <mat-icon>check</mat-icon> }
+            {{ saving() ? 'Saving…' : 'Save item' }}
+          </button>
+        </div>
+      </form>
+    }
+  }
+</section>

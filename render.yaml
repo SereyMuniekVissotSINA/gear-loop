@@ -1,0 +1,40 @@
+# Render Blueprint: deploys the Express API and the Angular app from this repo.
+# In Render: New > Blueprint > pick this repo. You will be asked for MONGODB_URI.
+services:
+  # Express API (Node web service)
+  - type: web
+    name: gearloop-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI          # MongoDB Atlas connection string (secret, entered in the dashboard)
+        sync: false
+      - key: JWT_SECRET           # Render generates a random secret
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_ORIGIN        # The deployed Angular site, allowed by CORS
+        value: https://gearloop-web.onrender.com
+      # PORT is assigned by Render automatically; server.js reads process.env.PORT.
+
+  # Angular frontend (static site)
+  - type: web
+    name: gearloop-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist/client/browser
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    routes:
+      # Let Angular's router handle deep links like /items/123 on refresh.
+      - type: rewrite
+        source: /*
+        destination: /index.html

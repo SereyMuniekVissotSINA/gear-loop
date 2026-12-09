@@ -1,0 +1,130 @@
+<section class="page">
+  <a mat-button routerLink="/items" class="back"><mat-icon>arrow_back</mat-icon>Back to Browse</a>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Loading item…" /> }
+    @case ('notfound') {
+      <app-page-state kind="empty" icon="search_off" message="This item doesn't exist or has been removed.">
+        <a mat-flat-button routerLink="/items">Browse other gear</a>
+      </app-page-state>
+    }
+    @case ('error') { <app-page-state kind="error" [message]="error()" (retry)="load()" /> }
+    @default {
+      @if (item(); as item) {
+        <div class="detail">
+          <app-photo-gallery [photos]="photoSrcs()" [name]="item.name" [icon]="icon()" [category]="item.category" />
+
+          <div class="detail-info">
+            <span class="gear-category"><mat-icon aria-hidden="true">{{ icon() }}</mat-icon>{{ categoryLabel(item.category) }}</span>
+            <h1 class="detail-title">{{ item.name }}</h1>
+            <div class="pills">
+              @if (!item.isAvailable) {
+                <span class="pill pill-muted">Not lending right now</span>
+              } @else if (item.onLoanUntil) {
+                <span class="pill" [class.pill-danger]="item.isOverdue" [class.pill-warn]="!item.isOverdue">
+                  {{ item.isOverdue ? 'Overdue' : 'On loan until ' + (item.onLoanUntil | date: 'MMM d' : 'UTC') }}
+                </span>
+              } @else {
+                <span class="pill pill-ok">Available</span>
+              }
+              <span class="pill pill-outline">Condition: {{ conditionLabel(item.condition) }}</span>
+            </div>
+
+            <div class="owner-card">
+              <app-avatar [name]="item.ownerId.name" [size]="44" />
+              <div>
+                <span class="owner-label">Lent by</span>
+                <strong>{{ item.ownerId.name }}</strong>
+                @if (item.ownerId.residence) { <span class="muted"> · {{ item.ownerId.residence }}</span> }
+              </div>
+            </div>
+
+            <ul class="fact-tiles">
+              <li><mat-icon aria-hidden="true">schedule</mat-icon><span><small>Max loan</small>{{ item.maxLoanDays }} day{{ item.maxLoanDays === 1 ? '' : 's' }}</span></li>
+              <li><mat-icon aria-hidden="true">place</mat-icon><span><small>Pickup spot</small>{{ item.pickupSpot || 'Arrange with owner' }}</span></li>
+              <li><mat-icon aria-hidden="true">event</mat-icon><span><small>Listed</small>{{ item.createdAt | date: 'MMM d, y' }}</span></li>
+            </ul>
+
+            @if (item.description) {
+              <h2 class="sub">About this item</h2>
+              <p class="description">{{ item.description }}</p>
+            }
+
+            @if (item.bookedRanges?.length) {
+              <h2 class="sub">Already booked</h2>
+              <ul class="booked">
+                @for (r of item.bookedRanges; track $index) {
+                  <li><mat-icon aria-hidden="true">event_busy</mat-icon>{{ r.startDate | date: 'MMM d' : 'UTC' }} – {{ r.endDate | date: 'MMM d' : 'UTC' }}</li>
+                }
+              </ul>
+            }
+
+            @if (isOwner()) {
+              <section class="panel" aria-labelledby="manage-heading">
+                <h2 class="sub" id="manage-heading">Manage your listing</h2>
+                <mat-slide-toggle [checked]="item.isAvailable" [disabled]="busy()" (change)="toggleAvailability($event.checked)">
+                  Available for lending
+                </mat-slide-toggle>
+                <div class="actions">
+                  <a mat-flat-button [routerLink]="['/items', item._id, 'edit']"><mat-icon>edit</mat-icon>Edit details & photos</a>
+                  <button mat-stroked-button type="button" class="danger-text" [disabled]="busy()" (click)="confirmDelete()">
+                    <mat-icon>delete</mat-icon>Delete
+                  </button>
+                </div>
+              </section>
+            } @else if (item.isAvailable && item.isOverdue) {
+              <p class="banner banner-info" role="status">
+                This item is overdue from its current borrower. You can request it once the owner marks it returned.
+              </p>
+            } @else if (item.isAvailable) {
+              <section class="panel panel-accent" aria-labelledby="request-heading">
+                <h2 class="sub" id="request-heading">Request to borrow</h2>
+                @if (sentRequest()) {
+                  <p class="banner banner-success" role="status">
+                    Request sent! {{ item.ownerId.name }} will approve or decline it.
+                    <a routerLink="/requests">See your requests</a>
+                  </p>
+                }
+                @if (requestError()) { <p class="banner banner-error" role="alert">{{ requestError() }}</p> }
+
+                <form [formGroup]="requestForm" (ngSubmit)="sendRequest()" novalidate>
+                  <mat-form-field appearance="outline" class="full">
+                    <mat-label>Borrow dates</mat-label>
+                    <mat-date-range-input [rangePicker]="range" [min]="today" [dateFilter]="dateFilter">
+                      <input matStartDate formControlName="startDate" placeholder="Start date" aria-label="Start date" />
+                      <input matEndDate formControlName="endDate" placeholder="End date" aria-label="End date" />
+                    </mat-date-range-input>
+                    <mat-hint>Up to {{ item.maxLoanDays }} day{{ item.maxLoanDays === 1 ? '' : 's' }}</mat-hint>
+                    <mat-datepicker-toggle matIconSuffix [for]="range" />
+                    <mat-date-range-picker #range />
+                    @let s = requestForm.controls.startDate; @let e = requestForm.controls.endDate;
+                    @if (s.hasError('required') || e.hasError('required')) { <mat-error>Choose a start and end date</mat-error> }
+                    @else if (s.hasError('matStartDateInvalid') || e.hasError('matEndDateInvalid')) { <mat-error>End date must be on or after the start date</mat-error> }
+                    @else if (s.hasError('matDatepickerMin')) { <mat-error>Start date can't be in the past</mat-error> }
+                    @else if (e.hasError('tooLong')) { <mat-error>This item can be borrowed for at most {{ item.maxLoanDays }} days</mat-error> }
+                    @else if (e.hasError('booked')) { <mat-error>Those dates overlap an existing booking</mat-error> }
+                    @else if (s.hasError('server')) { <mat-error>{{ s.getError('server') }}</mat-error> }
+                    @else if (e.hasError('server')) { <mat-error>{{ e.getError('server') }}</mat-error> }
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full">
+                    <mat-label>Message to the owner (optional)</mat-label>
+                    <textarea matInput formControlName="message" rows="3" maxlength="500" placeholder="What you need it for, when you can pick it up…"></textarea>
+                    <mat-hint align="end">{{ requestForm.controls.message.value?.length ?? 0 }}/500</mat-hint>
+                  </mat-form-field>
+
+                  <button mat-flat-button type="submit" class="full-mobile" [disabled]="sending()">
+                    @if (sending()) { <mat-spinner diameter="18" aria-hidden="true" class="inline-spinner" /> } @else { <mat-icon>send</mat-icon> }
+                    {{ sending() ? 'Sending…' : 'Send request' }}
+                  </button>
+                </form>
+              </section>
+            } @else {
+              <p class="banner banner-info">The owner isn't lending this item right now.</p>
+            }
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

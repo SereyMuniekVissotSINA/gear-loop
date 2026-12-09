@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+
+# Local MongoDB binary and data (server/)
+.cache/
+.local-mongodb/
+
+# OS / editor
+.DS_Store
+Thumbs.db

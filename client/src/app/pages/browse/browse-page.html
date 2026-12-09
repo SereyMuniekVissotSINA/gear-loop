@@ -1,0 +1,86 @@
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Borrow it. Lend it. <span class="hero-accent">Bring it back.</span></h1>
+    <p>Tents, calculators, projectors and more, from students on your campus.</p>
+    <form class="hero-search" [formGroup]="filters" role="search" aria-label="Search gear" (ngSubmit)="reload()">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <input type="search" formControlName="q" placeholder="Search tent, calculator, projector…" maxlength="100" aria-label="Search gear" />
+      <button mat-flat-button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="page browse">
+  <div class="filter-bar" [formGroup]="filters">
+    <mat-chip-listbox formControlName="category" aria-label="Category" class="category-chips" hideSingleSelectionIndicator>
+      <mat-chip-option value=""><mat-icon matChipAvatar>apps</mat-icon>All</mat-chip-option>
+      @for (c of categories; track c.value) {
+        <mat-chip-option [value]="c.value"><mat-icon matChipAvatar>{{ c.icon }}</mat-icon>{{ c.label }}</mat-chip-option>
+      }
+    </mat-chip-listbox>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+        <mat-label>Available on</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="availableOn" [min]="today" placeholder="Any date" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+        <mat-label>Sort by</mat-label>
+        <mat-select formControlName="sort">
+          <mat-option value="newest">Newest</mat-option>
+          <mat-option value="name">Name (A–Z)</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <span class="spacer"></span>
+      @if (state() === 'ready') {
+        <p class="result-count" role="status">{{ total() }} item{{ total() === 1 ? '' : 's' }}</p>
+      }
+      @if (isFiltered()) {
+        <button mat-button type="button" (click)="clearFilters()"><mat-icon>filter_alt_off</mat-icon>Clear</button>
+      }
+    </div>
+  </div>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Finding gear…" /> }
+    @case ('error') { <app-page-state kind="error" [message]="error()" (retry)="reload()" /> }
+    @default {
+      @if (items().length === 0) {
+        @if (isFiltered()) {
+          <app-page-state kind="empty" icon="search_off" message="No gear matches those filters.">
+            <button mat-stroked-button type="button" (click)="clearFilters()">Clear filters</button>
+          </app-page-state>
+        } @else {
+          <app-page-state kind="empty" message="Nobody has listed any gear yet. Be the first!">
+            <a mat-flat-button routerLink="/items/new">List an item</a>
+          </app-page-state>
+        }
+      } @else {
+        <div class="grid">
+          @for (item of items(); track item._id) {
+            <app-item-card [item]="item">
+              @if (item.ownerId._id === me()?._id) {
+                <a mat-stroked-button [routerLink]="['/items', item._id]">Yours</a>
+              } @else if (item.onLoanUntil) {
+                <a mat-stroked-button [routerLink]="['/items', item._id]">Details</a>
+              } @else {
+                <a mat-flat-button [routerLink]="['/items', item._id]" [attr.aria-label]="'Request ' + item.name">Request</a>
+              }
+            </app-item-card>
+          }
+        </div>
+        @if (pages() > 1) {
+          <nav class="pager" aria-label="Pages">
+            <button mat-stroked-button type="button" [disabled]="page() <= 1" (click)="goTo(page() - 1)"><mat-icon>chevron_left</mat-icon>Previous</button>
+            <span>Page {{ page() }} of {{ pages() }}</span>
+            <button mat-stroked-button type="button" [disabled]="page() >= pages()" (click)="goTo(page() + 1)">Next<mat-icon iconPositionEnd>chevron_right</mat-icon></button>
+          </nav>
+        }
+      }
+    }
+  }
+</section>

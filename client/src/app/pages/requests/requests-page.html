@@ -1,0 +1,70 @@
+<section class="page">
+  <header class="page-title">
+    <h1>Requests</h1>
+    <p class="subtitle">Approve requests for your gear and keep track of what you've asked to borrow.</p>
+  </header>
+
+  <div class="toolbar">
+    <mat-button-toggle-group [value]="role()" (change)="setRole($event.value)" aria-label="Which requests to show" hideSingleSelectionIndicator>
+      <mat-button-toggle value="received"><mat-icon aria-hidden="true">move_to_inbox</mat-icon> Received</mat-button-toggle>
+      <mat-button-toggle value="sent"><mat-icon aria-hidden="true">outbox</mat-icon> Sent</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+      <mat-label>Status</mat-label>
+      <mat-select [value]="status()" (selectionChange)="setStatus($event.value)">
+        <mat-option value="">All statuses</mat-option>
+        @for (s of statuses; track s[0]) { <mat-option [value]="s[0]">{{ s[1] }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Loading requests…" /> }
+    @case ('error') { <app-page-state kind="error" [message]="error()" (retry)="load()" /> }
+    @default {
+      @if (requests().length === 0) {
+        <app-page-state kind="empty" icon="inbox"
+          [message]="role() === 'received' ? 'No one has requested your gear yet.' : 'You haven\'t requested anything yet.'">
+          @if (role() === 'sent') { <a mat-flat-button routerLink="/items">Browse gear</a> }
+        </app-page-state>
+      } @else {
+        <ul class="request-list">
+          @for (r of requests(); track r._id) {
+            <li class="request-row">
+              <app-item-thumb [photoUrl]="r.itemId?.photoUrl" [category]="r.itemId?.category ?? 'other'" />
+              <div class="request-main">
+                <h2 class="request-title">
+                  @if (r.itemId) { <a [routerLink]="['/items', r.itemId._id]">{{ r.itemId.name }}</a> } @else { Removed item }
+                </h2>
+                @let person = role() === 'received' ? r.borrowerId : r.ownerId;
+                <p class="meta">
+                  <app-avatar [name]="person.name" [size]="20" />
+                  {{ role() === 'received' ? 'Requested by' : 'Owned by' }} {{ person.name }}
+                </p>
+                <p class="meta">
+                  <mat-icon aria-hidden="true">event</mat-icon>{{ r.startDate | date: 'MMM d' : 'UTC' }} – {{ r.endDate | date: 'MMM d, y' : 'UTC' }}
+                  @if (r.itemId?.pickupSpot) { <mat-icon aria-hidden="true">place</mat-icon>{{ r.itemId?.pickupSpot }} }
+                </p>
+                @if (r.message) { <p class="message">"{{ r.message }}"</p> }
+              </div>
+              <app-status-chip [status]="r.status" [overdue]="r.isOverdue" />
+              <div class="request-actions">
+                @for (a of actions(r); track a.status) {
+                  @if (a.primary) {
+                    <button mat-flat-button type="button" [disabled]="working() === r._id" (click)="act(r, a)">{{ a.label }}</button>
+                  } @else {
+                    <button mat-stroked-button type="button" [disabled]="working() === r._id" (click)="act(r, a)">{{ a.label }}</button>
+                  }
+                }
+                @if (role() === 'sent' && r.status === 'pending') {
+                  <button mat-stroked-button type="button" [disabled]="working() === r._id" (click)="cancel(r)">Cancel request</button>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

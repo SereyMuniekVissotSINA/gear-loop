@@ -1,0 +1,119 @@
+<section class="page">
+  <header class="page-head">
+    <div class="page-title">
+      <h1>Hi {{ firstName() }} 👋</h1>
+      <p class="subtitle">Here's everything you're lending and borrowing.</p>
+    </div>
+    @if (state() === 'ready') {
+      <button mat-stroked-button type="button" (click)="load()"><mat-icon>refresh</mat-icon>Refresh</button>
+    }
+  </header>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Loading your dashboard…" /> }
+    @case ('error') { <app-page-state kind="error" [message]="error()" (retry)="load()" /> }
+    @default {
+      @if (data(); as d) {
+        <div class="stats">
+          <div class="stat stat-lend">
+            <span class="stat-icon"><mat-icon aria-hidden="true">upload</mat-icon></span>
+            <div><span class="stat-value">{{ d.counts.lending }}</span><span class="stat-label">Items I'm lending</span></div>
+          </div>
+          <div class="stat stat-borrow">
+            <span class="stat-icon"><mat-icon aria-hidden="true">download</mat-icon></span>
+            <div><span class="stat-value">{{ d.counts.borrowing }}</span><span class="stat-label">Items I'm borrowing</span></div>
+          </div>
+          <div class="stat stat-overdue" [class.stat-alert]="d.counts.overdue > 0">
+            <span class="stat-icon"><mat-icon aria-hidden="true">warning</mat-icon></span>
+            <div><span class="stat-value">{{ d.counts.overdue }}</span><span class="stat-label">Overdue</span></div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Incoming Requests @if (d.counts.pendingIncoming) { <span class="count-badge">{{ d.counts.pendingIncoming }}</span> }</h2>
+        <div class="list-card">
+          @if (d.incomingRequests.length === 0) {
+            <p class="empty-line"><mat-icon aria-hidden="true">inbox</mat-icon>No pending requests for your gear.
+              @if (d.counts.listings === 0) { <a routerLink="/items/new">List an item</a> to start lending. }
+            </p>
+          } @else {
+            <ul class="request-list compact">
+              @for (r of d.incomingRequests; track r._id) {
+                <li class="request-row">
+                  <app-item-thumb [photoUrl]="r.itemId?.photoUrl" [category]="r.itemId?.category ?? 'other'" [size]="48" />
+                  <div class="request-main">
+                    <p class="request-line">
+                      <app-avatar [name]="r.borrowerId.name" [size]="22" />
+                      <strong>{{ r.borrowerId.name }}</strong> wants your
+                      @if (r.itemId) { <a [routerLink]="['/items', r.itemId._id]">{{ r.itemId.name }}</a> }
+                    </p>
+                    <p class="meta"><mat-icon aria-hidden="true">event</mat-icon>{{ r.startDate | date: 'MMM d' : 'UTC' }} – {{ r.endDate | date: 'MMM d' : 'UTC' }}</p>
+                    @if (r.message) { <p class="message">"{{ r.message }}"</p> }
+                  </div>
+                  <div class="request-actions">
+                    @for (a of actions(r); track a.status) {
+                      @if (a.primary) {
+                        <button mat-flat-button type="button" [disabled]="working() === r._id" (click)="act(r, a)"
+                                [attr.aria-label]="a.label + ' ' + r.borrowerId.name + '\'s request for ' + (r.itemId?.name ?? 'item')">{{ a.label }}</button>
+                      } @else {
+                        <button mat-stroked-button type="button" [disabled]="working() === r._id" (click)="act(r, a)"
+                                [attr.aria-label]="a.label + ' ' + r.borrowerId.name + '\'s request for ' + (r.itemId?.name ?? 'item')">{{ a.label }}</button>
+                      }
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <h2 class="section-title">Active Loans</h2>
+        <div class="list-card">
+          @if (d.activeLoans.length === 0) {
+            <p class="empty-line"><mat-icon aria-hidden="true">handshake</mat-icon>No active loans. <a routerLink="/items">Browse gear</a> to borrow something.</p>
+          } @else {
+            <div class="table-wrap">
+              <table class="loans">
+                <caption class="visually-hidden">Active loans you are lending or borrowing</caption>
+                <thead>
+                  <tr><th scope="col">Item</th><th scope="col">Borrower / Lender</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                <tbody>
+                  @for (loan of d.activeLoans; track loan._id) {
+                    <tr [class.row-overdue]="loan.isOverdue">
+                      <td>
+                        <span class="loan-item">
+                          <app-item-thumb [photoUrl]="loan.itemId?.photoUrl" [category]="loan.itemId?.category ?? 'other'" [size]="40" />
+                          @if (loan.itemId) { <a [routerLink]="['/items', loan.itemId._id]">{{ loan.itemId.name }}</a> }
+                        </span>
+                      </td>
+                      <td>
+                        @let other = loan.direction === 'lending' ? loan.borrowerId : loan.ownerId;
+                        <span class="loan-person">
+                          <app-avatar [name]="other.name" [size]="24" />
+                          <span><span class="muted">{{ loan.direction === 'lending' ? 'Lent to' : 'Borrowed from' }}</span> {{ other.name }}</span>
+                        </span>
+                      </td>
+                      <td>{{ loan.endDate | date: 'MMM d' : 'UTC' }}</td>
+                      <td>
+                        @if (loan.status === 'approved' && !loan.isOverdue) {
+                          <span class="pill pill-info">Awaiting pickup</span>
+                        } @else {
+                          <app-status-chip [status]="loan.status" [overdue]="loan.isOverdue" />
+                        }
+                      </td>
+                      <td class="actions-cell">
+                        @for (a of actions(loan); track a.status) {
+                          <button mat-stroked-button type="button" [disabled]="working() === loan._id" (click)="act(loan, a)">{{ a.label }}</button>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</section>

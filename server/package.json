@@ -1,0 +1,35 @@
+{
+  "name": "gearloop-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GearLoop REST API: Express + Mongoose backend for the campus equipment-lending app.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:start": "node scripts/local-mongodb.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "data:generate": "node scripts/generate-import-data.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^11.4.0",
+    "supertest": "^7.3.2"
+  }
+}

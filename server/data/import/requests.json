@@ -1,0 +1,607 @@
+[
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444fa"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e4"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "startDate": {
+      "$date": "2026-12-07T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-09T00:00:00Z"
+    },
+    "message": "Need it for my stats exam.",
+    "status": "picked_up",
+    "createdAt": {
+      "$date": "2026-12-04T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T11:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-12-07T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444fb"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444ed"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444db"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444dd"
+    },
+    "startDate": {
+      "$date": "2026-12-06T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-08T00:00:00Z"
+    },
+    "message": "Photography class assignment.",
+    "status": "picked_up",
+    "createdAt": {
+      "$date": "2026-12-03T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T11:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-12-06T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444fc"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444f4"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444de"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444e0"
+    },
+    "startDate": {
+      "$date": "2026-12-08T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-10T00:00:00Z"
+    },
+    "message": "Tournament night on my floor!",
+    "status": "picked_up",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T11:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-12-08T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444fd"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e2"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "startDate": {
+      "$date": "2026-12-02T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-03T00:00:00Z"
+    },
+    "message": "Putting up shelves.",
+    "status": "picked_up",
+    "createdAt": {
+      "$date": "2026-11-29T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T11:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-12-02T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444fe"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444ef"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444df"
+    },
+    "startDate": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-05T00:00:00Z"
+    },
+    "message": "Hanging string lights for an event.",
+    "status": "picked_up",
+    "createdAt": {
+      "$date": "2026-12-01T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T11:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-12-04T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f444ff"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e7"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444de"
+    },
+    "startDate": {
+      "$date": "2026-12-10T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "message": "Club movie screening on Friday.",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44500"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444db"
+    },
+    "startDate": {
+      "$date": "2026-12-13T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-17T00:00:00Z"
+    },
+    "message": "Weekend camping at the state park.",
+    "status": "approved",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44501"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e7"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "startDate": {
+      "$date": "2026-12-11T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-13T00:00:00Z"
+    },
+    "message": "Film club screening.",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44502"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "startDate": {
+      "$date": "2026-12-20T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-23T00:00:00Z"
+    },
+    "message": "Weekend camping trip.",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44503"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444ea"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444df"
+    },
+    "startDate": {
+      "$date": "2026-12-16T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-18T00:00:00Z"
+    },
+    "message": "Need it for the December ceremony.",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44504"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444f3"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dd"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "startDate": {
+      "$date": "2026-12-09T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-11T00:00:00Z"
+    },
+    "message": "",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44505"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e9"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "startDate": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-13T00:00:00Z"
+    },
+    "message": "Birthday party, will keep it dry.",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44506"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444f9"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444e0"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "startDate": {
+      "$date": "2026-12-14T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-17T00:00:00Z"
+    },
+    "message": "Studying outside if the weather holds.",
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44507"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444dd"
+    },
+    "startDate": {
+      "$date": "2026-12-14T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-12-16T00:00:00Z"
+    },
+    "message": "Hiking with friends.",
+    "status": "declined",
+    "createdAt": {
+      "$date": "2026-12-05T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44508"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444f1"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444dc"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "startDate": {
+      "$date": "2026-11-28T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-29T00:00:00Z"
+    },
+    "message": "Ride to the lake.",
+    "status": "declined",
+    "createdAt": {
+      "$date": "2026-11-25T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-27T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f44509"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e8"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d7"
+    },
+    "startDate": {
+      "$date": "2026-11-18T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-23T00:00:00Z"
+    },
+    "message": "Game night!",
+    "status": "returned",
+    "createdAt": {
+      "$date": "2026-11-15T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-23T17:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-11-18T11:00:00Z"
+    },
+    "returnedAt": {
+      "$date": "2026-11-23T17:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f4450a"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e5"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444de"
+    },
+    "startDate": {
+      "$date": "2026-11-24T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-28T00:00:00Z"
+    },
+    "message": "Cooking for a potluck.",
+    "status": "returned",
+    "createdAt": {
+      "$date": "2026-11-21T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T17:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-11-24T11:00:00Z"
+    },
+    "returnedAt": {
+      "$date": "2026-11-28T17:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f4450b"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444eb"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444e0"
+    },
+    "startDate": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-15T00:00:00Z"
+    },
+    "message": "Career fair.",
+    "status": "returned",
+    "createdAt": {
+      "$date": "2026-11-10T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T17:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-11-13T11:00:00Z"
+    },
+    "returnedAt": {
+      "$date": "2026-11-15T17:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f4450c"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444f6"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444df"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444da"
+    },
+    "startDate": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "message": "",
+    "status": "returned",
+    "createdAt": {
+      "$date": "2026-11-17T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T17:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-11-20T11:00:00Z"
+    },
+    "returnedAt": {
+      "$date": "2026-11-26T17:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17755b4da53abfb6f4450d"
+    },
+    "itemId": {
+      "$oid": "6b17755b4da53abfb6f444e6"
+    },
+    "ownerId": {
+      "$oid": "6b17755b4da53abfb6f444d8"
+    },
+    "borrowerId": {
+      "$oid": "6b17755b4da53abfb6f444d9"
+    },
+    "startDate": {
+      "$date": "2026-10-29T00:00:00Z"
+    },
+    "endDate": {
+      "$date": "2026-11-11T00:00:00Z"
+    },
+    "message": "Midterm prep.",
+    "status": "returned",
+    "createdAt": {
+      "$date": "2026-10-26T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T17:00:00Z"
+    },
+    "pickedUpAt": {
+      "$date": "2026-10-29T11:00:00Z"
+    },
+    "returnedAt": {
+      "$date": "2026-11-11T17:00:00Z"
+    }
+  }
+]
