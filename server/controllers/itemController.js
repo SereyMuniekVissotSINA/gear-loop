@@ -3,6 +3,7 @@ const Item = require('../models/Item');
 const Photo = require('../models/Photo');
 const { MAX_PHOTOS_PER_ITEM } = require('../models/Photo');
 const BorrowRequest = require('../models/BorrowRequest');
+const Message = require('../models/Message');
 const ApiError = require('../utils/ApiError');
 const { ACTIVE_STATUSES } = require('../utils/requestStatus');
 const { blockingLoansFilter } = require('../utils/availability');
@@ -191,6 +192,8 @@ async function deleteItem(req, res) {
   if (onLoan) {
     throw ApiError.conflict('This item has an approved or active loan. Finish the loan before deleting the listing.');
   }
+  const requestIds = await BorrowRequest.distinct('_id', { itemId: item._id });
+  await Message.deleteMany({ requestId: { $in: requestIds } });
   await BorrowRequest.deleteMany({ itemId: item._id });
   await Photo.deleteMany({ itemId: item._id });
   await item.deleteOne();

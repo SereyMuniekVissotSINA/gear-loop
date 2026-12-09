@@ -50,6 +50,11 @@
                     @if (r.message) { <p class="message">"{{ r.message }}"</p> }
                   </div>
                   <div class="request-actions">
+                    <a mat-stroked-button [routerLink]="['/requests', r._id]"
+                       [attr.aria-label]="'Messages with ' + r.borrowerId.name + ((r.unreadMessages ?? 0) ? ', ' + r.unreadMessages + ' unread' : '')">
+                      <mat-icon>chat</mat-icon>Chat
+                      @if (r.unreadMessages) { <span class="unread-badge" aria-hidden="true">{{ r.unreadMessages }}</span> }
+                    </a>
                     @for (a of actions(r); track a.status) {
                       @if (a.primary) {
                         <button mat-flat-button type="button" [disabled]="working() === r._id" (click)="act(r, a)"
@@ -102,6 +107,18 @@
                         }
                       </td>
                       <td class="actions-cell">
+                        @if (loan.isOverdue && loan.direction === 'lending') {
+                          <a mat-flat-button class="btn-danger" [routerLink]="['/requests', loan._id]"
+                             [attr.aria-label]="'Contact ' + other.name + ' about the overdue ' + (loan.itemId?.name ?? 'item')">
+                            <mat-icon>contact_mail</mat-icon>Contact
+                          </a>
+                        } @else {
+                          <a mat-icon-button [routerLink]="['/requests', loan._id]"
+                             [attr.aria-label]="'Messages with ' + other.name + ((loan.unreadMessages ?? 0) ? ', ' + loan.unreadMessages + ' unread' : '')">
+                            <mat-icon>chat</mat-icon>
+                          </a>
+                        }
+                        @if (loan.unreadMessages) { <span class="unread-badge" aria-hidden="true">{{ loan.unreadMessages }}</span> }
                         @for (a of actions(loan); track a.status) {
                           <button mat-stroked-button type="button" [disabled]="working() === loan._id" (click)="act(loan, a)">{{ a.label }}</button>
                         }

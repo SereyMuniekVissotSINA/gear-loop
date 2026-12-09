@@ -57,6 +57,11 @@
                     <button mat-stroked-button type="button" [disabled]="working() === r._id" (click)="act(r, a)">{{ a.label }}</button>
                   }
                 }
+                <a mat-stroked-button [routerLink]="['/requests', r._id]"
+                   [attr.aria-label]="'Open request and messages with ' + person.name + ((r.unreadMessages ?? 0) ? ', ' + r.unreadMessages + ' unread' : '')">
+                  <mat-icon>chat</mat-icon>Chat
+                  @if (r.unreadMessages) { <span class="unread-badge" aria-hidden="true">{{ r.unreadMessages }}</span> }
+                </a>
                 @if (role() === 'sent' && r.status === 'pending') {
                   <button mat-stroked-button type="button" [disabled]="working() === r._id" (click)="cancel(r)">Cancel request</button>
                 }

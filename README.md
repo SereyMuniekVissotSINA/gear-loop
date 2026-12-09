@@ -33,6 +33,14 @@ pickup, return and overdue.
   block dates. (Details: [implementation plan, section 3a](docs/IMPLEMENTATION_PLAN.md).)
 - Overdue loans are flagged automatically once the end date has passed.
 
+**Contact and chat**
+- Every borrow request has a private **chat** between the owner and the borrower. New messages appear
+  within a few seconds without refreshing, and unread counts show as badges in the menu and on each request.
+- Once a request is approved, both people can see each other's campus **email** (hidden while pending
+  or declined).
+- For an **overdue** loan, the lender sees a warning with **Email** and **Send a message** buttons, and the
+  dashboard shows a red **Contact** button on that loan.
+
 **Search and dashboard**
 - Browse with keyword search, category filter, "available on" date filter, sorting and pagination (all done
   by the API).
@@ -64,7 +72,7 @@ gearloop/
 │   ├── config/             Database connection
 │   ├── controllers/        Route handlers (auth, items, requests, dashboard)
 │   ├── middleware/         Auth (JWT), validation, uploads, error handling
-│   ├── models/             Mongoose models: User, Item, Photo, BorrowRequest
+│   ├── models/             Mongoose models: User, Item, Photo, BorrowRequest, Message
 │   ├── routes/             API routes under /api
 │   ├── utils/              Availability rule, status transitions, image checks
 │   ├── scripts/            Local database, demo data, import-file generator
@@ -182,11 +190,11 @@ The Angular app has no `.env`; the API address is set at build time:
 ## Tests
 
 ```bash
-# API: 26 integration tests against a real, temporary MongoDB server (your data is not touched)
+# API: 28 integration tests against a real, temporary MongoDB server (your data is not touched)
 cd server
 npm test
 
-# Angular: 22 tests, including HTTP service tests with a mock backend (HttpTestingController)
+# Angular: 25 tests, including HTTP service tests with a mock backend (HttpTestingController)
 cd client
 npm test
 
@@ -209,7 +217,8 @@ All routes are under `/api`. Everything except register, login, health and photo
 | Auth | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` |
 | Items | `GET /items`, `GET /items/mine`, `GET /items/:id`, `POST /items`, `PUT /items/:id`, `PATCH /items/:id`, `DELETE /items/:id` |
 | Photos | `GET /items/:id/photos/:photoId`, `POST /photos/from-url` |
-| Requests | `GET /requests`, `POST /requests`, `PATCH /requests/:id`, `DELETE /requests/:id` |
+| Requests | `GET /requests`, `GET /requests/:id`, `POST /requests`, `PATCH /requests/:id`, `DELETE /requests/:id` |
+| Chat | `GET /requests/:id/messages`, `POST /requests/:id/messages`, `GET /requests/unread-count` |
 | Other | `GET /dashboard`, `GET /health` |
 
 The full table with status codes is in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md#4-api-routes).

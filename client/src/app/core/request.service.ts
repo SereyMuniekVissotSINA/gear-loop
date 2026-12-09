@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { BorrowRequest, NewRequestInput, RequestStatus, StatusUpdateResult } from './models';
+import { BorrowRequest, ChatMessage, NewRequestInput, RequestDetail, RequestStatus, StatusUpdateResult } from './models';
 
 export interface RequestAction {
   status: RequestStatus;
@@ -20,6 +20,25 @@ export class RequestService {
     if (role) params = params.set('role', role);
     if (status) params = params.set('status', status);
     return this.http.get<{ requests: BorrowRequest[] }>(this.url, { params }).pipe(map((res) => res.requests));
+  }
+
+  get(id: string): Observable<RequestDetail> {
+    return this.http.get<RequestDetail>(`${this.url}/${id}`);
+  }
+
+  /** The conversation for a request, or only messages newer than `after` (ISO time) when polling. */
+  messages(id: string, after?: string): Observable<ChatMessage[]> {
+    const params = after ? new HttpParams().set('after', after) : undefined;
+    return this.http.get<{ messages: ChatMessage[] }>(`${this.url}/${id}/messages`, { params })
+      .pipe(map((res) => res.messages));
+  }
+
+  sendMessage(id: string, body: string): Observable<ChatMessage> {
+    return this.http.post<ChatMessage>(`${this.url}/${id}/messages`, { body });
+  }
+
+  unreadCount(): Observable<number> {
+    return this.http.get<{ count: number }>(`${this.url}/unread-count`).pipe(map((res) => res.count));
   }
 
   create(input: NewRequestInput): Observable<BorrowRequest> {

@@ -26,6 +26,7 @@ export const routes: Routes = [
       { path: 'items/:id/edit', title: 'Edit Item · GearLoop', loadComponent: () => import('./pages/item-form/item-form-page').then((m) => m.ItemFormPage) },
       { path: 'my-gear', title: 'My Gear · GearLoop', loadComponent: () => import('./pages/my-gear/my-gear-page').then((m) => m.MyGearPage) },
       { path: 'requests', title: 'Requests · GearLoop', loadComponent: () => import('./pages/requests/requests-page').then((m) => m.RequestsPage) },
+      { path: 'requests/:id', title: 'Request · GearLoop', loadComponent: () => import('./pages/request-detail/request-detail-page').then((m) => m.RequestDetailPage) },
       { path: 'dashboard', title: 'Dashboard · GearLoop', loadComponent: () => import('./pages/dashboard/dashboard-page').then((m) => m.DashboardPage) },
     ],
   },

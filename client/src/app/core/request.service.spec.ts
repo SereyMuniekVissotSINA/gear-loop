@@ -30,6 +30,33 @@ describe('RequestService', () => {
     req.flush(make('pending'));
   });
 
+  it('chat: loads the conversation, polls with ?after=, sends a message and reads the unread total', () => {
+    const api = `${environment.apiUrl}/requests`;
+    let thread: unknown[] = [];
+    service.messages('r1').subscribe((m) => (thread = m));
+    const all = http.expectOne(`${api}/r1/messages`);
+    expect(all.request.method).toBe('GET');
+    expect(all.request.params.has('after')).toBe(false);
+    all.flush({ messages: [{ _id: 'm1', requestId: 'r1', senderId: 'borrower', body: 'Hi', createdAt: '2026-12-01T10:00:00Z' }] });
+    expect(thread.length).toBe(1);
+
+    service.messages('r1', '2026-12-01T10:00:00Z').subscribe();
+    const newer = http.expectOne((r) => r.url === `${api}/r1/messages`);
+    expect(newer.request.params.get('after')).toBe('2026-12-01T10:00:00Z');
+    newer.flush({ messages: [] });
+
+    service.sendMessage('r1', 'Please bring it back tomorrow').subscribe();
+    const send = http.expectOne(`${api}/r1/messages`);
+    expect(send.request.method).toBe('POST');
+    expect(send.request.body).toEqual({ body: 'Please bring it back tomorrow' });
+    send.flush({ _id: 'm2', requestId: 'r1', senderId: 'owner', body: 'Please bring it back tomorrow', createdAt: '' });
+
+    let count = -1;
+    service.unreadCount().subscribe((n) => (count = n));
+    http.expectOne(`${api}/unread-count`).flush({ count: 3 });
+    expect(count).toBe(3);
+  });
+
   it('updateStatus() PATCHes the new status', () => {
     service.updateStatus('r1', 'approved').subscribe();
     const req = http.expectOne(`${environment.apiUrl}/requests/r1`);

@@ -24,7 +24,8 @@ and status workflow → dashboard. Ratings and email reminders stay stretch goal
 | `/items/new` | List an Item | Signed in | Create form with up to 5 photos (choose, drag & drop, paste, or an image web link; choose cover) |
 | `/items/:id/edit` | Edit Item | Owner only | Same form, pre-filled |
 | `/my-gear` | My Gear | Signed in | My listings, pending-request counts, edit/delete |
-| `/requests` | Requests | Signed in | Received / Sent requests, status filter, status actions |
+| `/requests` | Requests | Signed in | Received / Sent requests, status filter, status actions, unread-message badges |
+| `/requests/:id` | Request | Owner or borrower | Request details, the other person's contact details once approved, overdue warning, **chat** |
 | `/dashboard` | Dashboard | Signed in | Summary cards, incoming requests, active loans |
 | `**` | Not found | Anyone | Unknown URLs |
 
@@ -46,8 +47,13 @@ and status workflow → dashboard. Ratings and email reminders stay stretch goal
    sort by newest or name, pagination.
 5. **Dashboard:** counts from a MongoDB aggregation, incoming requests with Approve/Decline, active loans
    in both directions with overdue warnings.
+6. **Contact and chat:** every borrow request has a private conversation between the owner and the
+   borrower (new messages appear within a few seconds; unread counts show in the menu and on each request).
+   Once the owner approves, both sides also see each other's campus email. For an **overdue** loan the
+   lender gets a warning with "Email <borrower>" and "Send a message" buttons, and the dashboard shows a
+   **Contact** button on that loan.
 
-**Beyond basic CRUD:** search/filter, status-based workflow with server-enforced transitions, dashboard
+**Beyond basic CRUD:** in-app chat with live updates (polling) and unread counts, search/filter, status-based workflow with server-enforced transitions, dashboard
 aggregation, and ownership-based authorization.
 
 **Stretch (not built):** borrower ratings, email reminders.
@@ -61,6 +67,8 @@ erDiagram
     USERS ||--o{ REQUESTS : "lends (ownerId)"
     ITEMS ||--o{ REQUESTS : "is requested in"
     ITEMS ||--o{ PHOTOS : "has (max 5)"
+    REQUESTS ||--o{ MESSAGES : "has chat"
+    USERS ||--o{ MESSAGES : sends
 
     USERS {
         ObjectId _id
@@ -102,6 +110,15 @@ erDiagram
         string status "pending|approved|declined|picked_up|returned"
         date pickedUpAt
         date returnedAt
+        date ownerReadAt "chat read marker"
+        date borrowerReadAt "chat read marker"
+        date createdAt
+    }
+    MESSAGES {
+        ObjectId _id
+        ObjectId requestId FK
+        ObjectId senderId FK
+        string body "1-1000 chars"
         date createdAt
     }
 ```
@@ -112,7 +129,13 @@ erDiagram
   never goes stale.
 - Photos live in their own `photos` collection, not inside the item, so browsing and search never load
   image bytes. The item keeps the ordered list `photoIds`; the first one is the cover shown on cards.
-- Collections: `users`, `items`, `photos`, `requests` (Mongoose model `BorrowRequest`).
+- Chat: a message from the other person is **unread** if it is newer than my read marker on the request
+  (`ownerReadAt` or `borrowerReadAt`); opening the conversation moves the marker to now. Read markers are
+  never sent to the client.
+- **Who sees an email address:** names and residences are always visible to both sides of a request;
+  emails only when the request is approved, picked up or returned. Pending and declined requests keep them
+  private, and a declined request's chat is closed (409 on new messages).
+- Collections: `users`, `items`, `photos`, `requests` (Mongoose model `BorrowRequest`), `messages`.
 
 **Allowed status changes** (one table in `server/utils/requestStatus.js`; every other change returns
 409 Conflict):
@@ -199,6 +222,10 @@ All routes are under `/api`. Except register, login, health and photos, every ro
 | POST | `/requests` | Request an item | 201 | 400 dates/length/own item, 404 item, 409 overlap/duplicate |
 | PATCH | `/requests/:id` | Change status `{status}` | 200 `{request,autoDeclined}` | 403 wrong role, 404, 409 bad transition / overlap |
 | DELETE | `/requests/:id` | Cancel pending (borrower) | 204 | 403, 404, 409 |
+| GET | `/requests/unread-count` | Unread chat messages across my requests | 200 `{count}` | |
+| GET | `/requests/:id` | One request (owner or borrower), contact details by the rule above | 200 `{request,role}` | 400 bad id, 404 not mine / missing |
+| GET | `/requests/:id/messages?after` | Conversation, or only newer messages when polling; marks it read | 200 `{messages}` | 400, 404 |
+| POST | `/requests/:id/messages` | Send `{body}` | 201 | 400 empty / over 1000 chars, 404, 409 declined |
 | GET | `/dashboard` | Counts, incoming, active loans | 200 | |
 | GET | `/health` | Liveness + DB status | 200 / 503 | |
 
@@ -206,14 +233,15 @@ All routes are under `/api`. Except register, login, health and photos, every ro
 
 - `core/`: `AuthService` (session in a signal + localStorage), `authInterceptor` (adds the JWT and logs
   out on 401), `authGuard`/`guestGuard`, `ItemService`, `RequestService`, `DashboardService` (all
-  `HttpClient`), `NotifyService` (snackbar), `api-errors.ts` (maps HTTP errors to messages and puts
+  `HttpClient`), `UnreadService` (unread-message badge, checked every 30 s), `NotifyService` (snackbar), `api-errors.ts` (maps HTTP errors to messages and puts
   server field errors on form controls).
 - `core/images.ts`: resizes a chosen photo in the browser (longest side 1600 px, JPEG) before upload, so
   phone photos fit under the 2 MB limit.
 - `shared/` (reusable): `ItemCard`, `ItemThumb`, `Avatar`, `StatusChip`, `PageState` (loading / empty /
   error + retry), `ConfirmDialog`, `Navbar`, `AuthLayout`, `PhotoPicker` (drag & drop, cover, remove),
   `PhotoGallery` (main image, thumbnails, arrow keys).
-- `pages/`: one lazy-loaded component per route.
+- `pages/`: one lazy-loaded component per route. `RequestDetailPage` checks for new messages every 4 s
+  (and the request status every 20 s) while the tab is visible, and stops when you leave the page.
 
 ## 6. Changes since the proposal
 
@@ -222,6 +250,7 @@ All routes are under `/api`. Except register, login, health and photos, every ro
 | Photo storage | `photoUrl` to a file saved by Multer | Multer in memory; bytes stored in a `photos` collection in MongoDB, served by `GET /items/:id/photos/:photoId` | Render's free disk is wiped on every deploy, so files saved to disk would disappear. Storing photos in MongoDB keeps them. |
 | Photos per item | One photo | Up to 5, with a chosen cover photo and a gallery on the detail page | Borrowers can see the item from several angles before they ask for it. The server checks the file bytes really are JPEG/PNG/WebP, not just the file name. |
 | Photo from a web link | Not in proposal | `POST /api/photos/from-url`: the API downloads the image, the browser resizes it and adds it like a chosen file | Browsers block reading most other sites' images (CORS), so the server fetches it. Because the server fetches addresses typed by users, it only allows http/https on the standard ports and refuses any host that resolves to a private, local or cloud-metadata address (checked at connect time and after every redirect), so it cannot be used to reach internal machines (SSRF). |
+| Contacting the other person | Not in proposal | Chat on each request, emails shared after approval, overdue "Contact" button | Lenders need a way to chase an overdue item, and both sides need to arrange pickup. Polling every few seconds was chosen over WebSockets because it works on Render's free plan without extra setup and is enough for a campus app. |
 | Look and feel | Angular Material | Custom Material 3 theme (violet, Inter font, rounded icons), card grid with category colours, split login/sign-up screens | A more modern UI that still uses Angular Material components, so accessibility stays the same. |
 | Item edit | `PUT /items/:id` | `PUT` plus `PATCH` for the availability toggle | Toggling availability shouldn't require re-sending the whole form. |
 | Item detail screen | Mentioned, not wireframed | New wireframe below | This is where the request form lives. |

@@ -20,6 +20,23 @@ router.get('/',
   validate,
   requests.listRequests);
 
+router.get('/unread-count', requests.unreadTotal);
+router.get('/:id', idRule, validate, requests.getRequest);
+
+router.get('/:id/messages',
+  idRule,
+  query('after').optional().isISO8601().withMessage('after must be a date-time').toDate(),
+  validate,
+  requests.listMessages);
+
+router.post('/:id/messages',
+  idRule,
+  body('body').isString().withMessage('Write a message').bail()
+    .trim().notEmpty().withMessage('Write a message').bail()
+    .isLength({ max: 1000 }).withMessage('Messages must be 1000 characters or fewer'),
+  validate,
+  requests.sendMessage);
+
 router.post('/',
   body('itemId').isMongoId().withMessage('Choose an item to borrow'),
   dateRule('startDate', 'Start date'),

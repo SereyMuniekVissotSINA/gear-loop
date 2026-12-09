@@ -7,6 +7,8 @@ export interface UserSummary {
   _id: string;
   name: string;
   residence?: string;
+  /** Only shared once a request is approved (picked up, returned). */
+  email?: string;
 }
 
 export interface User extends UserSummary {
@@ -106,6 +108,23 @@ export interface BorrowRequest {
   pickedUpAt?: string;
   returnedAt?: string;
   direction?: 'lending' | 'borrowing';
+  /** Chat messages from the other person that I haven't read yet. */
+  unreadMessages?: number;
+  /** False once a request is declined. */
+  chatOpen?: boolean;
+}
+
+export interface RequestDetail {
+  request: BorrowRequest;
+  role: 'owner' | 'borrower';
+}
+
+export interface ChatMessage {
+  _id: string;
+  requestId: string;
+  senderId: string;
+  body: string;
+  createdAt: string;
 }
 
 export interface NewRequestInput {

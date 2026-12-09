@@ -19,7 +19,10 @@ const requestSchema = new mongoose.Schema(
     message: { type: String, trim: true, maxlength: 500, default: '' },
     status: { type: String, enum: STATUSES, default: 'pending' },
     pickedUpAt: Date,
-    returnedAt: Date
+    returnedAt: Date,
+    // When each side last read the chat; newer messages from the other side are "unread".
+    ownerReadAt: { type: Date, default: null },
+    borrowerReadAt: { type: Date, default: null }
   },
   { timestamps: true }
 );
@@ -33,7 +36,16 @@ requestSchema.virtual('isOverdue').get(function isOverdue() {
   return ACTIVE_STATUSES.includes(this.status) && this.endDate < startOfTodayUTC();
 });
 
-requestSchema.set('toJSON', { virtuals: true, versionKey: false, transform: (_doc, ret) => { delete ret.id; return ret; } });
+requestSchema.set('toJSON', {
+  virtuals: true,
+  versionKey: false,
+  transform: (_doc, ret) => {
+    delete ret.id;
+    delete ret.ownerReadAt;
+    delete ret.borrowerReadAt;
+    return ret;
+  }
+});
 
 // Stored in the "requests" collection, as in the proposal's data model.
 module.exports = mongoose.model('BorrowRequest', requestSchema, 'requests');

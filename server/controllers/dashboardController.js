@@ -2,12 +2,7 @@ const Item = require('../models/Item');
 const BorrowRequest = require('../models/BorrowRequest');
 const { ACTIVE_STATUSES } = require('../utils/requestStatus');
 const { startOfTodayUTC } = require('../utils/dates');
-
-const POPULATE = [
-  { path: 'itemId', select: 'name category photoIds pickupSpot' },
-  { path: 'ownerId', select: 'name residence' },
-  { path: 'borrowerId', select: 'name residence' }
-];
+const { POPULATE, presentAll } = require('../utils/requestView');
 
 // GET /api/dashboard
 async function getDashboard(req, res) {
@@ -35,14 +30,15 @@ async function getDashboard(req, res) {
   ]);
 
   const { lending = 0, borrowing = 0, overdue = 0 } = countsResult[0] || {};
-  const activeLoans = loans.map((loan) => ({
-    ...loan.toJSON(),
-    direction: loan.ownerId._id.equals(me) ? 'lending' : 'borrowing'
+  const [incoming, loanViews] = await Promise.all([presentAll(incomingRequests, me), presentAll(loans, me)]);
+  const activeLoans = loanViews.map((loan, i) => ({
+    ...loan,
+    direction: loans[i].ownerId._id.equals(me) ? 'lending' : 'borrowing'
   }));
 
   res.json({
     counts: { lending, borrowing, overdue, pendingIncoming, listings },
-    incomingRequests,
+    incomingRequests: incoming,
     activeLoans
   });
 }

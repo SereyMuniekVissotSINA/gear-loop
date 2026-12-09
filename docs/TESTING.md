@@ -4,22 +4,24 @@
 
 ### Backend (Node test runner + Supertest + a real `mongod`)
 Run with `cd server && npm test`. Each test file starts a throwaway MongoDB 8.2 server, so tests use a
-real database, not mocks. **Result: 26/26 passing.**
+real database, not mocks. **Result: 28/28 passing.**
 
 | File | Behaviours covered |
 |---|---|
 | `test/auth.test.js` | Register returns 201 + JWT and stores only a bcrypt hash · non-`.edu` email → 400 with field message · duplicate email → 409 · login success / wrong password → 401 · protected routes → 401 without or with a bad token |
 | `test/items.test.js` | **Create → 201 and saved in MongoDB** · create with several photos (first = cover) and serve them without login · edit: add, remove and change the cover photo · more than 5 photos or a fake image (text renamed `.jpg`) → 400 · deleting an item deletes its photos · invalid data → 400 with per-field details and nothing saved · **missing item → 404**, malformed id → 400 · only the owner may update/delete (403) · search + category + sort + hidden unavailable items · invalid `availableOn` → 400 |
 | `test/photos.test.js` | Image link: downloads a real image and follows redirects · a web page or missing file is refused · **SSRF protection:** `127.0.0.1`, `localhost`, `169.254.169.254`, `[::1]`, private ranges, other ports, `ftp:`/`file:` and redirects to them → 400 · needs login (401) |
+| `test/messages.test.js` | Owner and borrower chat (message trimmed, 201) · unread count in the menu total and on the request, cleared by reading · `?after=` returns only newer messages · empty / over-1000-character messages and a bad `after` → 400 · an outsider gets 404, no login 401 · **emails hidden while pending, shared after approval** (request, both sides, dashboard) · declined request: emails hidden again and new messages → 409 |
 | `test/requests.test.js` | Create request → 201 · date/length/own-item validation · approving auto-declines overlapping requests and blocks new overlaps (409) · status transition rules and roles (403/404/409) · delete item while on loan → 409 · only borrower can cancel · availability on a date (inclusive first/last day, pending requests do not block, owner switch) · overdue loan blocks new requests until returned · dashboard counts (lending/borrowing/overdue) · unknown route → JSON 404 |
 
 ### Frontend (Angular + Vitest + `HttpTestingController` mock backend)
-Run with `cd client && npm test`. **Result: 22/22 passing.**
+Run with `cd client && npm test`. **Result: 25/25 passing.**
 
 | File | Behaviours covered |
 |---|---|
 | `src/app/core/item.service.spec.ts` | **HTTP service test with a mock HTTP backend:** query params for search/filter/sort (and empty ones skipped) · POST multipart with every photo · update sends photo removals and the chosen cover · `photoFromUrl` POSTs the link and returns the image bytes · PATCH availability · 404 error passes through with the server message · network failure (status 0) → friendly message · photo URL building |
-| `src/app/core/request.service.spec.ts` | POST request body · PATCH status · which action buttons each role sees |
+| `src/app/core/request.service.spec.ts` | POST request body · PATCH status · which action buttons each role sees · chat: GET conversation, polling with `?after=`, POST message, unread count |
+| `src/app/pages/request-detail/request-detail-page.spec.ts` | Lender's view of an overdue loan: "was due to return this 3 days ago", **Email** link to the borrower with a subject, conversation shown, Enter sends a message and clears the box · pending request: no email, Approve/Decline shown |
 | `src/app/shared/photo-picker/photo-picker.spec.ts` | Shows saved photos with the first marked as cover · removing a saved photo reports its id for deletion · making a photo the cover moves it first · a pasted link is detected and fetched through the API, and the server's error is shown · plain text is refused without calling the API |
 | `src/app/core/images.spec.ts` | Link detection: web links, Google Images result links, image `data:` URLs accepted; plain text, `javascript:`, `file:`, `ftp:` ignored · file names taken from the link |
 | `src/app/core/auth.interceptor.spec.ts` | JWT attached as Bearer to API calls · not sent to other hosts · 401 response logs the user out |
@@ -71,6 +73,13 @@ all with password `GearLoop123`.
 - [ ] Click **Mark picked up**, then **Mark returned**. Counts update after each click.
 - [ ] My Gear: **Delete** the item and confirm. It disappears.
 
+**Chat and contact (two windows; the chat updates live)**
+- [ ] Window 1 as **Sam**, window 2 (private window) as **Casey**. Casey sends a request, then clicks **Chat** on it under Requests → Sent. While the request is pending, the contact box says emails are shared once approved.
+- [ ] Both open the same request page. Casey types a message and presses Enter. **Within about 5 seconds it appears in Sam's window without refreshing.** Sam replies; it appears in Casey's window.
+- [ ] Before Sam opens it, the **Requests** menu item and the request's **Chat** button show a red unread number. It disappears after reading.
+- [ ] Sam approves: both now see each other's email on the request page.
+- [ ] Overdue (demo data after `npm run seed`): as **Jordan**, the dashboard shows the Cordless drill set as Overdue with a red **Contact** button. It opens a page saying "Priya Shah was due to return this N days ago" with **Email Priya Shah** and **Send a message**.
+
 **Validation and error handling**
 - [ ] Sign up with `someone@gmail.com`: the form shows "Use your campus (.edu) email address" and doesn't submit.
 - [ ] List an item with the name blank and max loan 99: messages appear under each field.
@@ -78,5 +87,6 @@ all with password `GearLoop123`.
 - [ ] Request dates longer than the item's max loan: "at most N days" appears under the dates.
 - [ ] Visit `/items/64b000000000000000000000`: "This item doesn't exist or has been removed."
 - [ ] Visit `/does-not-exist`: the Not found page appears.
+- [ ] Send an empty chat message: the Send button stays disabled. Open `/requests/64b000000000000000000000`: "This request doesn't exist, or you're not part of it."
 - [ ] **Network error:** stop the API (Ctrl+C in the server terminal), then click Browse. "Can't reach the GearLoop server…" appears with **Try again**. Start the API again and click Try again. Items load.
 - [ ] Log out, then visit `/dashboard`: you are sent to the login page.

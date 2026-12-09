@@ -1,0 +1,138 @@
+<section class="page req-page">
+  <a mat-button routerLink="/requests" class="back"><mat-icon>arrow_back</mat-icon>Back to Requests</a>
+
+  @switch (state()) {
+    @case ('loading') { <app-page-state kind="loading" message="Loading request…" /> }
+    @case ('missing') {
+      <app-page-state kind="empty" icon="search_off" message="This request doesn't exist, or you're not part of it.">
+        <a mat-flat-button routerLink="/requests">Go to Requests</a>
+      </app-page-state>
+    }
+    @case ('error') { <app-page-state kind="error" [message]="error()" (retry)="load()" /> }
+    @default {
+      @if (request(); as r) {
+        @let person = other()!;
+
+        <!-- Summary -->
+        <div class="panel req-summary">
+          <app-item-thumb [photoUrl]="r.itemId?.photoUrl" [category]="r.itemId?.category ?? 'other'" [size]="72" />
+          <div class="req-summary-main">
+            <h1 class="req-title">
+              @if (r.itemId) { <a [routerLink]="['/items', r.itemId._id]">{{ r.itemId.name }}</a> } @else { Removed item }
+            </h1>
+            <p class="meta">
+              <mat-icon aria-hidden="true">event</mat-icon>
+              {{ r.startDate | date: 'EEE, MMM d' : 'UTC' }} – {{ r.endDate | date: 'EEE, MMM d, y' : 'UTC' }}
+            </p>
+            @if (r.itemId?.pickupSpot) {
+              <p class="meta"><mat-icon aria-hidden="true">place</mat-icon>Pickup: {{ r.itemId?.pickupSpot }}</p>
+            }
+          </div>
+          <app-status-chip [status]="r.status" [overdue]="r.isOverdue" />
+        </div>
+
+        <!-- Overdue: help the lender reach the borrower (and remind the borrower) -->
+        @if (r.isOverdue) {
+          <div class="banner banner-error overdue-alert" role="alert">
+            <mat-icon aria-hidden="true">schedule</mat-icon>
+            <div>
+              @if (role() === 'owner') {
+                <strong>{{ person.name }} was due to return this {{ daysOverdue() === 1 ? 'yesterday' : daysOverdue() + ' days ago' }}.</strong>
+                Contact them to arrange the return.
+              } @else {
+                <strong>This item was due back {{ daysOverdue() === 1 ? 'yesterday' : daysOverdue() + ' days ago' }}.</strong>
+                Please return it to {{ person.name }} as soon as you can, or message them below.
+              }
+              <div class="overdue-actions">
+                @if (mailto(); as link) {
+                  <a mat-flat-button [href]="link"><mat-icon>mail</mat-icon>Email {{ person.name }}</a>
+                }
+                <button mat-stroked-button type="button" (click)="focusComposer()"><mat-icon>chat</mat-icon>Send a message</button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="req-grid">
+          <!-- Who, and how to reach them -->
+          <div class="panel contact-card">
+            <h2 class="form-section-title"><mat-icon aria-hidden="true">contact_mail</mat-icon>{{ role() === 'owner' ? 'Borrower' : 'Owner' }}</h2>
+            <div class="contact-person">
+              <app-avatar [name]="person.name" [size]="44" />
+              <div>
+                <strong>{{ person.name }}</strong>
+                @if (person.residence) { <span class="muted">{{ person.residence }}</span> }
+              </div>
+            </div>
+            @if (person.email) {
+              <dl class="contact-list">
+                <dt><mat-icon aria-hidden="true">mail</mat-icon><span class="visually-hidden">Email</span></dt>
+                <dd><a [href]="mailto()">{{ person.email }}</a></dd>
+              </dl>
+            } @else if (r.status === 'pending') {
+              <p class="hint">Email addresses are shared once the request is approved. Until then, use the chat.</p>
+            } @else {
+              <p class="hint">Contact details are not shared for declined requests.</p>
+            }
+
+            @if (actions().length) {
+              <div class="request-actions contact-actions">
+                @for (a of actions(); track a.status) {
+                  @if (a.primary) {
+                    <button mat-flat-button type="button" [disabled]="working()" (click)="act(a)">{{ a.label }}</button>
+                  } @else {
+                    <button mat-stroked-button type="button" [disabled]="working()" (click)="act(a)">{{ a.label }}</button>
+                  }
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Chat -->
+          <div class="panel chat">
+            <h2 class="form-section-title"><mat-icon aria-hidden="true">forum</mat-icon>Messages with {{ person.name }}</h2>
+
+            <ol class="chat-thread" #thread aria-live="polite" aria-label="Conversation">
+              @if (r.message) {
+                <li class="chat-msg" [class.mine]="role() === 'borrower'">
+                  <span class="chat-label">Request note</span>
+                  <p class="chat-bubble">{{ r.message }}</p>
+                  <span class="chat-time">{{ r.createdAt | date: 'MMM d, h:mm a' }}</span>
+                </li>
+              }
+              @for (m of messages(); track m._id) {
+                <li class="chat-msg" [class.mine]="isMine(m)">
+                  <span class="visually-hidden">{{ isMine(m) ? 'You' : person.name }}:</span>
+                  <p class="chat-bubble">{{ m.body }}</p>
+                  <span class="chat-time">{{ m.createdAt | date: 'MMM d, h:mm a' }}</span>
+                </li>
+              } @empty {
+                @if (!r.message) {
+                  <li class="chat-empty"><mat-icon aria-hidden="true">chat_bubble_outline</mat-icon>No messages yet. Say hi to arrange pickup!</li>
+                }
+              }
+            </ol>
+
+            @if (r.chatOpen !== false) {
+              <form class="chat-compose" (submit)="$event.preventDefault(); send()">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="chat-field">
+                  <mat-label>Message {{ person.name }}</mat-label>
+                  <textarea matInput #composer rows="2" [value]="draft()" (input)="onDraft($event)" (keydown)="onKeydown($event)"
+                            [attr.maxlength]="max" aria-describedby="chat-hint"></textarea>
+                </mat-form-field>
+                <button mat-flat-button type="submit" [disabled]="sending() || !draft().trim()">
+                  @if (sending()) { <mat-spinner diameter="18" aria-hidden="true" /> } @else { <mat-icon>send</mat-icon> }
+                  Send
+                </button>
+              </form>
+              <p class="hint" id="chat-hint">Enter to send, Shift+Enter for a new line · {{ draft().length }}/{{ max }}</p>
+              @if (sendError()) { <p class="field-error" role="alert">{{ sendError() }}</p> }
+            } @else {
+              <p class="hint">This request was declined, so the conversation is closed.</p>
+            }
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

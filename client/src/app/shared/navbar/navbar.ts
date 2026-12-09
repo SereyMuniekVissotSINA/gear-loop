@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { UnreadService } from '../../core/unread.service';
 import { Avatar } from '../avatar/avatar';
 
 @Component({
@@ -27,6 +28,9 @@ import { Avatar } from '../avatar/avatar';
             </a>
             <a routerLink="/requests" routerLinkActive="active" ariaCurrentWhenActive="page">
               <mat-icon aria-hidden="true">swap_horiz</mat-icon>Requests
+              @if (unread.count(); as n) {
+                <span class="unread-badge" [attr.aria-label]="n + ' unread message' + (n === 1 ? '' : 's')">{{ n }}</span>
+              }
             </a>
             <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">
               <mat-icon aria-hidden="true">space_dashboard</mat-icon>Dashboard
@@ -56,4 +60,5 @@ import { Avatar } from '../avatar/avatar';
 })
 export class Navbar {
   protected readonly auth = inject(AuthService);
+  protected readonly unread = inject(UnreadService);
 }
